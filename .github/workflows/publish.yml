@@ -1,0 +1,57 @@
+name: Update cameras and publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Every 6 hours: refresh the camera list (images themselves are live and load in the browser)
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Restore last published camera data
+        run: |
+          # Start from the last good data on gh-pages so a temporary outage never empties the map
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch --depth 1 origin gh-pages
+            git show origin/gh-pages:data/cameras.json > data/cameras.json 2>/dev/null || true
+            mkdir -p data/boundaries
+            for f in $(git ls-tree --name-only origin/gh-pages data/boundaries/ 2>/dev/null); do
+              git show "origin/gh-pages:$f" > "$f" || true
+            done
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch cameras
+        run: node scripts/update-cameras.mjs
+        continue-on-error: true
+
+      - name: Publish to gh-pages
+        run: |
+          set -e
+          SITE=$(mktemp -d)
+          cp -r index.html assets data regions.json "$SITE"/
+          touch "$SITE/.nojekyll"
+          cd "$SITE"
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish site ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages

@@ -1,0 +1,25 @@
+{
+  "generatedAt": null,
+  "regions": [
+    {
+      "id": "overland-park-ks",
+      "name": "Overland Park, KS",
+      "center": [
+        38.905,
+        -94.685
+      ],
+      "zoom": 12,
+      "bbox": [
+        -94.79,
+        38.73,
+        -94.59,
+        39.06
+      ],
+      "boundary": null,
+      "boundarySource": "bbox",
+      "cameraCount": 0
+    }
+  ],
+  "cameras": [],
+  "sources": []
+}
