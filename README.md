@@ -2,13 +2,15 @@
 
 A map of public webcams, starting with **Overland Park, Kansas**. Live site: https://rgs2007.github.io/webcam-map/
 
-Click a camera on the map (or in the list) to see its latest image. Images refresh every 30 seconds; cameras that also have a live stream show a **Live video** button.
+Click a camera on the map (or in the list) to see its latest image. Images refresh every 30 seconds. (Cameras that publish an HLS stream would also get a **Live video** button.)
 
 ## How it works
 
 - `scripts/update-cameras.mjs` builds `data/cameras.json`:
-  - pulls cameras from **KanDrive** (Kansas DOT's traveler map, which includes KC Scout's Kansas-side cameras) and KC Scout live streams from the **MoDOT Traveler** feed;
-  - downloads the official **Overland Park city boundary** from the US Census TIGERweb service and keeps only cameras inside it.
+  - gets the KC Scout camera list from the **MoDOT Traveler** feed and shows each camera's public **KC Scout snapshot** (KanDrive is also tried, but its API currently rejects the query);
+  - downloads the official **Overland Park city boundary** from the US Census TIGERweb service and keeps only cameras inside it;
+  - **tests every camera image** from GitHub and hides cameras whose image doesn't load.
+- `scripts/probe.mjs` writes `data/diagnostics.json` on each run (how each source responded, and whether the published site is up).
 - `.github/workflows/publish.yml` runs that script on every push to `main` and every 6 hours, then publishes the site to the `gh-pages` branch (served by GitHub Pages). If every source is down, the last good camera list is kept.
 - The page (`index.html`, `assets/`) is plain HTML/JS using Leaflet. No build step and no API keys.
 
