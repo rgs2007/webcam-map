@@ -33,5 +33,10 @@ for (const [i, q] of [q1, q2].entries()) {
   const body = JSON.stringify([{ query: q, variables: { input: { north: 38.96, south: 38.90, east: -94.64, west: -94.72, zoom: 14, layerSlugs: ['normalCameras'], nonClusterableUris: ['dashboard'] } } }]);
   await probe(`kandrive query ${i + 1}`, 'https://kandrive.gov/api/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
 }
+const repo = process.env.GITHUB_REPOSITORY || 'rgs2007/webcam-map';
+const [owner, name] = repo.split('/');
+await probe('published site', `https://${owner.toLowerCase()}.github.io/${name}/`);
+await probe('published data', `https://${owner.toLowerCase()}.github.io/${name}/data/cameras.json`);
+
 await writeFile('data/diagnostics.json', JSON.stringify(out, null, 2));
 console.log(JSON.stringify(out, null, 2));
