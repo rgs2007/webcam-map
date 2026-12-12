@@ -26,18 +26,12 @@ const vid = cams.find((c) => c.views?.some((v) => v.video));
 const streamUrl = vid?.views.find((v) => v.video).video;
 const camCode = streamUrl ? streamUrl.split('/').pop().replace(/-LQ$|-HQ$/, '') : 'K035NBC-12';
 
-if (streamUrl) await probe('modot stream endpoint', streamUrl);
-if (streamUrl) await probe('modot stream endpoint (HQ)', streamUrl.replace(/-LQ$/, '-HQ'));
-await probe('modot feed', 'https://traveler.modot.org/timconfig/feed/desktop/StreamingCams2.json');
-for (const u of [
-  `https://www.kcscout.net:444/TransSuite.VCS.CameraSnapshots/${camCode}.jpg`,
-  `https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/${camCode}.jpg`,
-  'https://www.kcscout.net/',
-  'https://kandrive.gov/',
-  'https://www.kandrive.gov/',
-  'https://511.kandrive.gov/',
-]) await probe('get', u);
-await probe('kandrive graphql', 'https://kandrive.gov/api/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '[{"query":"{ __typename }"}]' });
-
+await probe('kcscout snapshot with github.io referer', `https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/${camCode}.jpg`, { headers: { Referer: 'https://rgs2007.github.io/' } });
+const q1 = 'query MapFeatures($input: MapFeaturesArgs!) { mapFeaturesQuery(input: $input) { mapFeatures { bbox tooltip uri __typename features { ... on PointFeature { id geometry } } ... on Camera { views(limit: 8) { uri url category title } } } error { message type } } }';
+const q2 = 'query MapFeatures($input: MapFeaturesArgs!) { mapFeaturesQuery(input: $input) { mapFeatures { bbox tooltip uri __typename features { id geometry } ... on Camera { views(limit: 8) { uri url category title } } } error { message type } } }';
+for (const [i, q] of [q1, q2].entries()) {
+  const body = JSON.stringify([{ query: q, variables: { input: { north: 38.96, south: 38.90, east: -94.64, west: -94.72, zoom: 14, layerSlugs: ['normalCameras'], nonClusterableUris: ['dashboard'] } } }]);
+  await probe(`kandrive query ${i + 1}`, 'https://kandrive.gov/api/graphql', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+}
 await writeFile('data/diagnostics.json', JSON.stringify(out, null, 2));
 console.log(JSON.stringify(out, null, 2));

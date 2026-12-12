@@ -135,13 +135,13 @@ async function fetchKanDrive(bbox) {
           if (clusters > 0 && zoom === 12) continue; // clustered: retry zoomed in
           return { endpoint, cameras: cams.map((c) => normalizeKanDrive(c, endpoint)).filter(Boolean) };
         } catch (err) {
-          errors.push(`${endpoint}: ${err.message}`);
+          errors.push(`${endpoint}: ${err.message}${err.cause ? ' / ' + (err.cause.code || err.cause.message) : ''}`);
           break; // try next query variant
         }
       }
     }
   }
-  throw new Error(errors.slice(-4).join(' | '));
+  throw new Error(errors.join(' | '));
 }
 
 function normalizeKanDrive(c, endpoint) {
@@ -190,16 +190,23 @@ async function fetchModot(bbox) {
         if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
         if (Math.abs(lat) > 90) [lat, lon] = [lon, lat];
         if (!inBbox(lon, lat, bbox)) continue;
-        const video = cam.html || cam.url || cam.stream;
-        if (!video) continue;
+        const stream = String(cam.html || cam.url || cam.stream || '').replace(/^http:/, 'https:');
+        if (!stream) continue;
+        // KC Scout cameras: the MoDOT stream endpoint only works inside MoDOT's own map (403 elsewhere),
+        // but KC Scout publishes a still snapshot for the same camera code.
+        const code = (stream.match(/CameraStream\/([A-Za-z0-9_-]+?)(?:-LQ|-HQ)?$/) || [])[1];
+        const view = code
+          ? { title: null, image: `https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/${code}.jpg`, video: null }
+          : { title: null, image: null, video: /\.m3u8(\?|$)/i.test(stream) ? stream : null };
+        if (!view.image && !view.video) continue;
         out.push({
-          id: `modot-${cam.id ?? cam.camId ?? `${round(lat)},${round(lon)}`}`,
-          name: String(cam.location || cam.name || 'KC Scout camera').trim(),
+          id: code ? `kcscout-${code}` : `modot-${round(lat)},${round(lon)}`,
+          name: String(cam.location || cam.name || 'KC Scout camera').replace(/_/g, ' ').trim(),
           lat: round(lat),
           lon: round(lon),
-          source: 'KC Scout (via MoDOT)',
-          sourceUrl: 'https://traveler.modot.org/map/',
-          views: [{ title: null, image: null, video: String(video).replace(/^http:/, 'https:') }],
+          source: code ? 'KC Scout' : 'MoDOT',
+          sourceUrl: code ? 'https://www.kcscout.net/' : 'https://traveler.modot.org/map/',
+          views: [view],
         });
       }
       log(`MoDOT ${url}: ${out.length} cameras in bbox (of ${list.length})`);
@@ -209,6 +216,35 @@ async function fetchModot(bbox) {
     }
   }
   throw lastErr;
+}
+
+// ---------- camera health check ----------
+async function checkImage(url) {
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Referer: 'https://github.io/' }, signal: AbortSignal.timeout(20000) });
+    const type = res.headers.get('content-type') || '';
+    const buf = await res.arrayBuffer();
+    return res.ok && type.startsWith('image/') && buf.byteLength > 2000;
+  } catch {
+    return false;
+  }
+}
+
+async function checkCameras(cams) {
+  const online = [];
+  const offline = [];
+  const queue = [...cams];
+  async function worker() {
+    while (queue.length) {
+      const cam = queue.shift();
+      for (const v of cam.views) v.ok = v.image ? await checkImage(v.image) : Boolean(v.video);
+      cam.views = cam.views.filter((v) => v.ok).map(({ ok, ...v }) => v);
+      (cam.views.length ? online : offline).push(cam);
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, worker));
+  log(`image check: ${online.length} online, ${offline.length} offline`);
+  return { online, offline };
 }
 
 // ---------- main ----------
@@ -262,16 +298,15 @@ async function main() {
       for (const m of kept) {
         const near = cams.find((c) => metersBetween(c, m) < 80);
         if (near) {
-          const slot = near.views.find((v) => !v.video);
-          if (slot) slot.video = m.views[0].video;
-          else near.views.push(m.views[0]);
+          const v = m.views[0];
+          if (!near.views.some((x) => x.image === v.image && x.video === v.video)) near.views.push(v);
           merged++;
         } else cams.push(m);
       }
-      sources.push({ name: 'MoDOT Traveler (KC Scout video)', region: region.id, ok: true, endpoint: md.endpoint, fetched: md.cameras.length, kept: kept.length, mergedIntoExisting: merged });
+      sources.push({ name: 'KC Scout (via MoDOT camera list)', region: region.id, ok: true, endpoint: md.endpoint, fetched: md.cameras.length, kept: kept.length, mergedIntoExisting: merged });
     } catch (err) {
       log(`MoDOT failed: ${err.message}`);
-      sources.push({ name: 'MoDOT Traveler (KC Scout video)', region: region.id, ok: false, error: err.message });
+      sources.push({ name: 'KC Scout (via MoDOT camera list)', region: region.id, ok: false, error: err.message });
     }
 
     // 3. Keep the last good list if every source failed this time
@@ -282,6 +317,11 @@ async function main() {
         cams = old;
       }
     }
+
+    // 4. Test every camera image; hide cameras whose images all fail
+    const checked = await checkCameras(cams);
+    cams = checked.online.length ? checked.online : cams; // a failed check never empties the map
+    sources.push({ name: 'Image check', region: region.id, ok: true, online: checked.online.length, offline: checked.offline.map((c) => c.name) });
 
     const seen = new Set();
     cams = cams
