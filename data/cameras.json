@@ -1,0 +1,374 @@
+{
+  "generatedAt": "2026-12-26T13:02:02.303Z",
+  "regions": [
+    {
+      "id": "overland-park-ks",
+      "name": "Overland Park, KS",
+      "center": [
+        38.905,
+        -94.685
+      ],
+      "zoom": 12,
+      "bbox": [
+        -94.79,
+        38.73,
+        -94.59,
+        39.06
+      ],
+      "boundary": "data/boundaries/overland-park-ks.geojson",
+      "boundarySource": "US Census TIGERweb",
+      "cameraCount": 20
+    }
+  ],
+  "cameras": [
+    {
+      "id": "kcscout-K035NBC-12",
+      "name": "I-35 NB At I-635",
+      "lat": 39.038812,
+      "lon": -94.67328,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K035NBC-12.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K035SBC-10",
+      "name": "I-35 SB At Antioch Rd",
+      "lat": 39.035548,
+      "lon": -94.685248,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K035SBC-10.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K435EBC-06",
+      "name": "I-435 EB At Antioch Rd",
+      "lat": 38.93422,
+      "lon": -94.690608,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K435EBC-06.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K435EBC-04",
+      "name": "I-435 EB At Quivira Rd",
+      "lat": 38.934864,
+      "lon": -94.724056,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K435EBC-04.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K435EBC-08",
+      "name": "I-435 EB Before Nall",
+      "lat": 38.930624,
+      "lon": -94.658408,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K435EBC-08.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K435EBC-17",
+      "name": "I-435 EB Past Antioch Rd",
+      "lat": 38.934012,
+      "lon": -94.684072,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K435EBC-17.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K435EBC-03",
+      "name": "I-435 EB Past I-35",
+      "lat": 38.934496,
+      "lon": -94.735008,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K435EBC-03.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K435EBC-05A",
+      "name": "I-435 EB Past US-69",
+      "lat": 38.934632,
+      "lon": -94.702848,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K435EBC-05A.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K435WBC-07",
+      "name": "I-435 WB At Metcalf Ave",
+      "lat": 38.93312,
+      "lon": -94.6714,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K435WBC-07.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K435WBC-09",
+      "name": "I-435 WB At Roe Blvd",
+      "lat": 38.932984,
+      "lon": -94.640224,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K435WBC-09.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K435WBC-06A",
+      "name": "I-435 WB At US-69 Off Ramp",
+      "lat": 38.93526,
+      "lon": -94.69204,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K435WBC-06A.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K069NBIPC-11",
+      "name": "US-69 NB At Before 95th St",
+      "lat": 38.9534,
+      "lon": -94.70536,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K069NBIPC-11.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K069NBIPC-02A",
+      "name": "US-69 NB At Blue Valley Pkwy",
+      "lat": 38.89984,
+      "lon": -94.677064,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K069NBIPC-02A.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K069SBC-10",
+      "name": "US-69 SB At 103rd St",
+      "lat": 38.941808,
+      "lon": -94.706152,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K069SBC-10.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K069SBIPC-58",
+      "name": "US-69 SB At 151st",
+      "lat": 38.85466,
+      "lon": -94.677472,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K069SBIPC-58.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K069SBIPC-60",
+      "name": "US-69 SB At 159th",
+      "lat": 38.839644,
+      "lon": -94.67688,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K069SBIPC-60.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K069SBIPC-68",
+      "name": "US-69 SB At 199th",
+      "lat": 38.767408,
+      "lon": -94.678,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K069SBIPC-68.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K069SBC-13",
+      "name": "US-69 SB At 87th St",
+      "lat": 38.968392,
+      "lon": -94.714176,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K069SBC-13.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K069SBC-48",
+      "name": "US-69 SB BEFORE 135TH ST",
+      "lat": 38.88948,
+      "lon": -94.676744,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K069SBC-48.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    },
+    {
+      "id": "kcscout-K069SBC-12",
+      "name": "US-69 SB Past 87th St",
+      "lat": 38.962664,
+      "lon": -94.713792,
+      "source": "KC Scout",
+      "sourceUrl": "https://www.kcscout.net/",
+      "views": [
+        {
+          "title": null,
+          "image": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K069SBC-12.jpg",
+          "video": null
+        }
+      ],
+      "region": "overland-park-ks"
+    }
+  ],
+  "sources": [
+    {
+      "name": "KanDrive",
+      "region": "overland-park-ks",
+      "ok": false,
+      "error": "https://kandrive.gov/api/graphql: Server error. | https://kandrive.gov/api/graphql: Server error. | https://www.kandrive.gov/api/graphql: Server error. | https://www.kandrive.gov/api/graphql: Server error. | https://kandrive.org/api/graphql: Non-JSON response from https://kandrive.org/api/graphql: <!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"favicon.ico\" type=\"image/x-icon\"><link | https://kandrive.org/api/graphql: Non-JSON response from https://kandrive.org/api/graphql: <!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"favicon.ico\" type=\"image/x-icon\"><link | https://www.kandrive.org/api/graphql: fetch failed / ENOTFOUND | https://www.kandrive.org/api/graphql: fetch failed / ENOTFOUND"
+    },
+    {
+      "name": "KC Scout (via MoDOT camera list)",
+      "region": "overland-park-ks",
+      "ok": true,
+      "endpoint": "https://traveler.modot.org/timconfig/feed/desktop/StreamingCams2.json",
+      "fetched": 64,
+      "kept": 24,
+      "mergedIntoExisting": 0
+    },
+    {
+      "name": "Image check",
+      "region": "overland-park-ks",
+      "ok": true,
+      "online": 20,
+      "offline": [
+        "US-69 NB At 179th",
+        "US-69 SB At 183rd",
+        "US-69 SB Past 119th St",
+        "US-69 SB Past College Blvd"
+      ]
+    }
+  ]
+}

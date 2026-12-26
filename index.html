@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Webcam Map · Overland Park, KS</title>
+  <meta name="description" content="Live traffic and public webcams on a map, starting with Overland Park, Kansas.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23e8572a'/%3E%3Cpath d='M5 8.5A1.5 1.5 0 0 1 6.5 7h7A1.5 1.5 0 0 1 15 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 5 15.5zM15 10.5l4-2.5v8l-4-2.5z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h8A2.5 2.5 0 0 1 16 8.5v7a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 3 15.5zM16 10.5l5-3v9l-5-3z"/></svg>
+      </span>
+      <div>
+        <h1>Webcam Map</h1>
+        <p class="subtitle"><span id="region-label">Overland Park, KS</span> · <span id="count">–</span> cameras</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="sr-only" for="region">Area</label>
+      <select id="region" aria-label="Area"></select>
+      <button id="toggle-list" class="btn only-mobile" type="button" aria-expanded="false" aria-controls="sidebar">List</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Camera list">
+      <div class="search">
+        <input id="search" type="search" placeholder="Search roads, e.g. 435, Metcalf, US-69" autocomplete="off">
+        <label class="inview"><input id="in-view" type="checkbox"> Only cameras in map view</label>
+      </div>
+      <ul id="list" class="cam-list"></ul>
+      <div id="empty" class="empty" hidden></div>
+      <footer class="meta">
+        <p id="updated"></p>
+        <p>Camera images: <a href="https://kandrive.gov" target="_blank" rel="noopener">KanDrive (KDOT)</a>, <a href="https://www.kcscout.net" target="_blank" rel="noopener">KC Scout</a>, <a href="https://traveler.modot.org/map/" target="_blank" rel="noopener">MoDOT</a>. City boundary: US Census Bureau.</p>
+      </footer>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map" role="application" aria-label="Map of webcams"></div>
+
+      <article id="viewer" class="viewer" hidden aria-live="polite">
+        <header class="viewer-head">
+          <div>
+            <h2 id="v-title"></h2>
+            <p id="v-sub" class="v-sub"></p>
+          </div>
+          <button id="v-close" class="icon-btn" type="button" aria-label="Close camera">✕</button>
+        </header>
+        <div class="v-tabs" id="v-tabs" role="tablist"></div>
+        <div class="v-media">
+          <img id="v-img" alt="" decoding="async">
+          <video id="v-video" muted playsinline controls hidden></video>
+          <div id="v-fallback" class="v-fallback" hidden>Image unavailable right now</div>
+        </div>
+        <div class="v-actions">
+          <span id="v-refresh" class="v-refresh"></span>
+          <span class="spacer"></span>
+          <button id="v-live" class="btn" type="button" hidden>▶ Live video</button>
+          <a id="v-source" class="btn ghost" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

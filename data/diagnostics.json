@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-26T13:02:02.454Z",
+  "probes": [
+    {
+      "label": "kcscout snapshot with github.io referer",
+      "url": "https://www.kcscout.net/TransSuite.VCS.CameraSnapshots/K035NBC-12.jpg",
+      "status": 200,
+      "headers": {
+        "content-type": "image/jpeg",
+        "content-length": "246306",
+        "server": "Microsoft-IIS/10.0"
+      },
+      "bytes": 246306,
+      "text": "<binary ffd8ffe0>"
+    },
+    {
+      "label": "kandrive query 1",
+      "url": "https://kandrive.gov/api/graphql",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "43",
+        "access-control-allow-origin": "*"
+      },
+      "bytes": 43,
+      "text": "[{\"errors\":[{\"message\":\"Server error.\"}]}]\n"
+    },
+    {
+      "label": "kandrive query 2",
+      "url": "https://kandrive.gov/api/graphql",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "43",
+        "access-control-allow-origin": "*"
+      },
+      "bytes": 43,
+      "text": "[{\"errors\":[{\"message\":\"Server error.\"}]}]\n"
+    },
+    {
+      "label": "published site",
+      "url": "https://rgs2007.github.io/webcam-map/",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "1589",
+        "access-control-allow-origin": "*",
+        "server": "GitHub.com"
+      },
+      "bytes": 4058,
+      "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n  <title>Webcam Map · Overland Park, KS</title>\n  <meta name=\"description\" content=\"Live traffic and public webcams on a map, starting with Overland Park, Kansas.\">\n  <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23e8572a'/%3E%3Cpath d='M5 8.5A1.5 1.5 0 0 1 6.5 7h7A1.5 1.5 0 0 1 15 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 5 15.5zM15 "
+    },
+    {
+      "label": "published data",
+      "url": "https://rgs2007.github.io/webcam-map/data/cameras.json",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "1396",
+        "access-control-allow-origin": "*",
+        "server": "GitHub.com"
+      },
+      "bytes": 10572,
+      "text": "{\n  \"generatedAt\": \"2026-12-26T05:52:50.052Z\",\n  \"regions\": [\n    {\n      \"id\": \"overland-park-ks\",\n      \"name\": \"Overland Park, KS\",\n      \"center\": [\n        38.905,\n        -94.685\n      ],\n      \"zoom\": 12,\n      \"bbox\": [\n        -94.79,\n        38.73,\n        -94.59,\n        39.06\n      ],\n      \"boundary\": \"data/boundaries/overland-park-ks.geojson\",\n      \"boundarySource\": \"US Census TIGERweb\",\n      \"cameraCount\": 20\n    }\n  ],\n  \"cameras\": [\n    {\n      \"id\": \"kcscout-K035NBC-12\",\n      \"name\": \"I-35 NB At I-635\",\n      \"lat\": 39.038812,\n      \"lon\": -94.67328,\n      \"source\": \"KC Sc"
+    }
+  ]
+}
